@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moodlings — a gentle garden for every feeling.">
+  <title>Moodlings — My Feeling Garden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div><p class="eyebrow">A tiny garden for big feelings</p><h1>Moodlings</h1><p>Every feeling deserves a place to grow.</p></div>
+      <div class="hero-sprout" aria-hidden="true">🌱</div>
+    </header>
+    <nav class="step-nav" aria-label="Garden steps">
+      <button class="nav-chip active" data-go="checkin">1. Check in</button><button class="nav-chip" data-go="care">2. Care lab</button><button class="nav-chip" data-go="mix">3. Mix feelings</button><button class="nav-chip" data-go="garden">4. My garden</button>
+    </nav>
+
+    <section id="checkin" class="panel active-section">
+      <span class="section-kicker">STEP ONE</span><h2>How are you feeling today?</h2><p class="lead">Pick the plant that feels most like you right now.</p>
+      <div id="emotionChoices" class="emotion-grid" aria-label="Choose a feeling"></div>
+      <div id="checkinDetails" class="details hidden">
+        <div id="selectedPlantPreview" class="plant-stage"></div>
+        <div><p id="supportMessage" class="support-message"></p><label for="reason">What made you feel this way? <span>(you can skip this)</span></label><textarea id="reason" maxlength="180" placeholder="You can write a few words…"></textarea><p class="privacy-note">Your words stay on this screen. They are not saved.</p><button id="plantSeedBtn" class="primary">Plant my feeling seed</button></div>
+      </div>
+    </section>
+
+    <section id="care" class="panel">
+      <span class="section-kicker">STEP TWO</span><h2>Emotion Care Lab</h2><p id="careIntro" class="lead">Choose a feeling first, then come back to care for it.</p>
+      <div class="care-layout"><div id="carePlant" class="care-plant plant-stage"></div><div id="careActions" class="care-actions"></div></div>
+      <div id="activity" class="activity hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="mix" class="panel">
+      <span class="section-kicker">STEP THREE</span><h2>Emotion Mixing Lab</h2><p class="lead">Sometimes more than one feeling grows at once. Pick two different plants.</p>
+      <div id="mixChoices" class="mix-choices"></div><button id="mixBtn" class="primary" disabled>Grow a mixed-feeling plant</button>
+      <div id="hybridResult" class="hybrid-result hidden"></div>
+    </section>
+
+    <section id="garden" class="panel">
+      <span class="section-kicker">STEP FOUR</span><h2>My Feeling Garden</h2><p class="lead">All your feelings are welcome here.</p>
+      <div id="gardenCollection" class="garden-bed"><p class="empty-garden">Your garden is waiting for its first plant.</p></div>
+      <button id="clearGarden" class="text-button">Clear my saved garden</button>
+    </section>
+  </main>
+  <footer>Made with room for joy, sadness, anger, nervousness — and every mix in between.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

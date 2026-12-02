@@ -22,7 +22,7 @@
       <div id="emotionChoices" class="emotion-grid" aria-label="Choose a feeling"></div>
       <div id="checkinDetails" class="details hidden">
         <div id="selectedPlantPreview" class="plant-stage"></div>
-        <div><p id="supportMessage" class="support-message"></p><label for="reason">What made you feel this way? <span>(you can skip this)</span></label><textarea id="reason" maxlength="180" placeholder="You can write a few words…"></textarea><p class="privacy-note">Your words stay on this screen. They are not saved.</p><button id="plantSeedBtn" class="primary">Plant my feeling seed</button></div>
+        <div><p id="supportMessage" class="support-message"></p><p id="checkinClue" aria-live="polite"></p><p class="privacy-note">These are clues. Your body might feel it another way.</p><label for="reason">What made you feel this way? <span>(you can skip this)</span></label><textarea id="reason" maxlength="180" placeholder="You can write a few words…"></textarea><p class="privacy-note">Your words stay on this screen. They are not saved.</p><button id="plantSeedBtn" class="primary">Plant my feeling seed</button></div>
       </div>
     </section>
 
@@ -35,7 +35,7 @@
 
     <section id="mix" class="panel">
       <span class="section-kicker">STEP THREE</span><h2>Emotion Mixing Lab</h2><p class="lead">Sometimes more than one feeling grows at once. Pick two different plants.</p>
-      <div id="mixChoices" class="mix-choices"></div><button id="mixBtn" class="primary" disabled>Grow a mixed-feeling plant</button>
+      <div id="mixChoices" class="mix-choices"></div><p id="mixClue" class="farm-details" aria-live="polite" hidden></p><button id="mixBtn" class="primary" disabled>Grow a mixed-feeling plant</button>
       <div id="hybridResult" class="hybrid-result hidden"></div>
     </section>
 

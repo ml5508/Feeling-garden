@@ -62,8 +62,29 @@ function setupGardeners() {
   options.addEventListener('change', event => chooseGardener(event.target.value));
   chooseGardener(saved);
 }
-function selectEmotion(key){selectedEmotion=key; plantGrowth=0; completedCareActions=[]; $('#emotionChoices').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.emotion===key)); $('#selectedPlantPreview').innerHTML=plantSVG(key); $('#supportMessage').textContent=emotions[key].support; $('#checkinDetails').classList.remove('hidden');}
-function renderEmotionChoices(){ $('#emotionChoices').innerHTML=Object.entries(emotions).map(([key,e])=>`<button class="emotion-card" data-emotion="${key}" style="--accent:${e.color};--tint:${e.tint}">${plantSVG(key)}<strong>${e.name}</strong><small>${e.flower}</small></button>`).join(''); $('#emotionChoices').addEventListener('click',e=>{const b=e.target.closest('[data-emotion]');if(b)selectEmotion(b.dataset.emotion)});}
+// Signals are clues, not rules: the same feeling can show up differently for each child.
+const feelingClues = {
+  joy: 'Joy can feel bright and bouncy. You might grin or want to move when a friend asks you to play.',
+  sadness: 'Sadness can feel heavy or quiet. You might get teary or want a hug when you miss someone.',
+  anger: 'Anger can feel hot and strong. Your hands might tighten when someone takes your turn.',
+  nervousness: 'Nervousness can feel like butterflies in your belly. Your heart might beat faster before you read aloud.',
+  calm: 'Calm can feel quiet and steady. Your shoulders might relax while you listen to rain.',
+  excitement: 'Excitement can feel fizzy and full of energy. You might want to jump when a trip is about to begin.',
+  fear: 'Fear can make you feel on alert. You might freeze or want to move away when you hear a loud bark.',
+  surprise: 'Surprise is the sudden “Whoa!” when something unexpected happens. Your eyes might open wide when a friend pops out to say hello.',
+  love: 'Love can feel warm and close. You might want to sit beside a person or pet you care about.',
+  pride: 'Pride can feel like a little glow inside. You might stand taller after doing something you worked hard on.',
+  gratitude: 'Gratitude is noticing something you are glad to have. You might feel warm when a friend saves you a seat.',
+  hope: 'Hope feels like thinking something good could still happen. You might feel ready to try again after a tough game.',
+  loneliness: 'Loneliness can feel empty or achy. You might wish someone would sit beside you when you feel left out.',
+  frustration: 'Frustration can feel tense and stuck. You might sigh or squeeze your hands when your block tower keeps falling.',
+  curiosity: 'Curiosity feels like “I want to find out!” You might lean closer when you spot a bug you have never seen.',
+  embarrassment: 'Embarrassment can feel like wanting to hide for a moment. Your cheeks might get warm if you call someone by the wrong name.'
+};
+const clueNote = 'These are clues. Your body might feel it another way.';
+
+function selectEmotion(key){selectedEmotion=key; plantGrowth=0; completedCareActions=[]; $('#emotionChoices').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.emotion===key)); $('#selectedPlantPreview').innerHTML=plantSVG(key); $('#supportMessage').textContent=emotions[key].support; $('#checkinClue').textContent=feelingClues[key]; $('#checkinDetails').classList.remove('hidden');}
+function renderEmotionChoices(){ $('#emotionChoices').innerHTML=Object.entries(emotions).map(([key,e])=>`<button class="emotion-card" data-emotion="${key}" style="--accent:${e.color};--tint:${e.tint}"><span class="checkin-bloom">${plantSVG(key)}<span class="bloom-sparkles" aria-hidden="true"><i></i><i></i><i></i></span></span><strong>${e.name}</strong><small>${e.flower}</small></button>`).join(''); $('#emotionChoices').addEventListener('click',e=>{const b=e.target.closest('[data-emotion]');if(b){selectEmotion(b.dataset.emotion); b.classList.remove("just-bloomed"); void b.offsetWidth; b.classList.add("just-bloomed");}});}
 function goTo(section) {
   if (section !== currentSection) {
     stopGardenerAnimation();
@@ -185,7 +206,7 @@ function completeCare(action) {
   setGardenerState('responding');
   gardenerTimers.push(setTimeout(() => setGardenerState('idle'), 1500));
 }
-function renderMixChoices(){$('#mixChoices').innerHTML=Object.entries(emotions).map(([key,e])=>`<button class="mix-choice" data-mix="${key}" style="--tint:${e.tint}">${plantSVG(key)}<strong>${e.name}</strong><small>${e.flower}</small></button>`).join('');$('#mixChoices').onclick=e=>{const b=e.target.closest('[data-mix]');if(!b)return;const key=b.dataset.mix;if(selectedPlants.includes(key))selectedPlants=selectedPlants.filter(x=>x!==key);else if(selectedPlants.length<2)selectedPlants.push(key);document.querySelectorAll('[data-mix]').forEach(x=>x.classList.toggle('selected',selectedPlants.includes(x.dataset.mix)));$('#mixBtn').disabled=selectedPlants.length!==2;};}
+function renderMixChoices(){$('#mixChoices').innerHTML=Object.entries(emotions).map(([key,e])=>`<button class="mix-choice" data-mix="${key}" style="--tint:${e.tint}">${plantSVG(key)}<strong>${e.name}</strong><small>${e.flower}</small></button>`).join('');$('#mixChoices').onclick=e=>{const b=e.target.closest('[data-mix]');if(!b)return;const key=b.dataset.mix; $('#mixClue').textContent=emotions[key].name + ': ' + feelingClues[key]; $('#mixClue').hidden=false;if(selectedPlants.includes(key))selectedPlants=selectedPlants.filter(x=>x!==key);else if(selectedPlants.length<2)selectedPlants.push(key);document.querySelectorAll('[data-mix]').forEach(x=>x.classList.toggle('selected',selectedPlants.includes(x.dataset.mix)));$('#mixBtn').disabled=selectedPlants.length!==2;};}
 function combineEmotions(){if(selectedPlants.length!==2)return;const [a,b]=selectedPlants;const key=[a,b].sort().join('+');const examples={'joy+nervousness':'You might feel excited and nervous before performing on a stage.','joy+sadness':'You might feel happy and sad when saying goodbye to a friend.','anger+sadness':'You might feel angry and sad when someone breaks a favorite toy.','anger+joy':'You might feel happy about winning, while angry the game felt unfair.','nervousness+sadness':'You might feel nervous and sad when starting somewhere new.','anger+nervousness':'You might feel angry and nervous when a problem feels hard.'};hybridPlant={id:'mix-'+key,name:`${emotions[a].name} + ${emotions[b].name}`,kind:'hybrid',parts:[a,b],care:[]};$('#hybridResult').innerHTML=`${plantSVG(a,b)}<h3>${hybridPlant.name} Hybrid</h3><p>Crossed from ${flowers[a][1]} and ${flowers[b][1]}.</p><p>${examples[key]||'Two feelings can grow side by side.'}</p><p><strong>People can feel more than one emotion at the same time.</strong></p><label class="reflection">Have you ever felt this way? <span>(just for you)</span><textarea placeholder="You can think about it or write a few words…"></textarea></label><button id="addHybrid" class="primary">Add this plant to my garden</button>`;$('#hybridResult').classList.remove('hidden');$('#addHybrid').onclick=()=>addPlantToGarden();}
 function addPlantToGarden(){if(!hybridPlant)return;if(!gardenCollection.some(p=>p.id===hybridPlant.id)){gardenCollection.push(hybridPlant);saveGarden()}$('#addHybrid').textContent='Added to your garden!';}
 function saveGarden(){localStorage.setItem('moodlingsGarden',JSON.stringify(gardenCollection));}
@@ -205,6 +226,12 @@ function renderGarden() {
     const care = careActions.filter(action => plant.care?.includes(action.id)).map(action => action.title);
     details.hidden = false;
     details.textContent = `${plant.name} · ${care.length ? 'Care tried: ' + care.join(', ') : 'No care activities tried yet.'}`;
+    const keys = plant.kind === 'hybrid' ? plant.parts : [plant.id];
+    keys.forEach(key => {
+      const clue = document.createElement('p');
+      clue.textContent = emotions[key].name + ': ' + feelingClues[key];
+      details.append(clue);
+    });
   };
 
   const nursery = $('#gardenNursery');
@@ -219,7 +246,7 @@ function renderGarden() {
     const key = plot.dataset.nursery;
     const [feeling, flower] = flowers[key];
     preview.hidden = false;
-    preview.innerHTML = `${plantSVG(key)}<div><strong>${flower} · ${feeling}</strong><p>${emotions[key].support}</p><button class="primary" id="nurseryPlant">Plant this flower</button></div>`;
+    preview.innerHTML = `${plantSVG(key)}<div><strong>${flower} · ${feeling}</strong><p>${feelingClues[key]}</p><p>${clueNote}</p><button class="primary" id="nurseryPlant">Plant this flower</button></div>`;
     $('#nurseryPlant').onclick = () => {
       const planted = gardenCollection.find(plant => plant.id === key);
       if (!planted) {

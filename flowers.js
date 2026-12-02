@@ -50,7 +50,7 @@ function plantSVG(first, second) {
     petals = Array.from({length:outerCount}, (_, i) => `<path d="M0 7Q-18-7-12-20Q-9-29 0-37Q9-29 12-20Q18-7 0 7Z" transform="rotate(${i*360/outerCount})" fill="${i%2 ? outer[4] : inner[4]}" stroke="${outer[5]}" stroke-opacity=".45"/>`).join('')
       + `<g transform="translate(0 -2) scale(.48)">${flowerHead(inner)}</g><path d="M-6 10q6-7 12 0-6 9-12 0" fill="${outer[5]}"/>`;
   }
-  return `<svg class="plant-icon ${second ? 'hybrid' : first}" viewBox="0 0 120 125" aria-hidden="true"><ellipse cx="60" cy="113" rx="33" ry="7" fill="#70482c" opacity=".2"/><path d="M58 110q8-30 2-66" fill="none" stroke="#4f7954" stroke-width="5" stroke-linecap="round"/><path d="M61 96Q37 69 26 87Q37 105 61 99M61 86Q76 64 100 73Q89 94 61 90" fill="#729761"/><path d="M31 88 57 98m10-11 28-12" stroke="#446d48" fill="none"/><g transform="translate(60 44)">${petals}</g></svg>`;
+  return `<svg class="plant-icon ${second ? 'hybrid' : first}" viewBox="0 0 120 125" aria-hidden="true"><ellipse cx="60" cy="113" rx="33" ry="7" fill="#70482c" opacity=".2"/><path d="M58 110q8-30 2-66" fill="none" stroke="#4f7954" stroke-width="5" stroke-linecap="round"/><path d="M61 96Q37 69 26 87Q37 105 61 99M61 86Q76 64 100 73Q89 94 61 90" fill="#729761"/><path d="M31 88 57 98m10-11 28-12" stroke="#446d48" fill="none"/><g transform="translate(60 44)"><g class="bloom-petals">${petals}</g><path class="bloom-bud" fill="${a[4]}" stroke="${a[5]}" d="M0 9C-15 2-14-12-5-20L0-25 5-20C14-12 15 2 0 9Z"/><path class="bloom-bud" fill="#729761" d="M0 10Q-13 8-14-5Q-6-3 0 6Q6-3 14-5Q13 8 0 10Z"/></g></svg>`;
 }
 
 function avatarArt(girl) {

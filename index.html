@@ -6,15 +6,15 @@
   <meta name="description" content="Moodlings — a gentle garden for every feeling.">
   <title>Moodlings — My Feeling Garden</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="world.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="hero">
-      <div><p class="eyebrow">A tiny garden for big feelings</p><h1>Moodlings</h1><p>Every feeling deserves a place to grow.</p></div>
-      <div class="hero-sprout" aria-hidden="true">🌱</div>
+      <div><p class="eyebrow">Moodlings</p><h1>Feeling Garden</h1><p>Every feeling deserves a place to grow.</p></div>
     </header>
     <nav class="step-nav" aria-label="Garden steps">
-      <button class="nav-chip active" data-go="checkin">1. Check in</button><button class="nav-chip" data-go="care">2. Care lab</button><button class="nav-chip" data-go="mix">3. Mix feelings</button><button class="nav-chip" data-go="garden">4. My garden</button>
+      <button class="nav-chip active" data-go="checkin" aria-current="step">Check in</button><button class="nav-chip" data-go="care">Care lab</button><button class="nav-chip" data-go="mix">Mix feelings</button><button class="nav-chip" data-go="garden">My garden</button>
     </nav>
 
     <section id="checkin" class="panel active-section">
@@ -28,7 +28,8 @@
 
     <section id="care" class="panel">
       <span class="section-kicker">STEP TWO</span><h2>Emotion Care Lab</h2><p id="careIntro" class="lead">Choose a feeling first, then come back to care for it.</p>
-      <div class="care-layout"><div id="carePlant" class="care-plant plant-stage"></div><div id="careActions" class="care-actions"></div></div>
+      <fieldset id="gardenerChoices"><legend>Choose your gardener</legend><div id="gardenerOptions"></div></fieldset>
+      <div class="care-layout"><div class="garden-scene" id="gardenScene"><div id="gardener" class="gardener idle" aria-hidden="true"><svg viewBox="0 0 120 160"><path d="M37 127v22m39-22v22" stroke="#654e64" stroke-width="12" stroke-linecap="round"/><path d="M29 83q30-20 60 0l8 48H22z" fill="#8e73b8"/><circle cx="60" cy="52" r="32" fill="#f4c6a6"/><path d="M28 50q-4-42 32-42t32 42q-10-5-12-19-15 16-52 19" fill="#624b49"/><circle cx="49" cy="53" r="3"/><circle cx="71" cy="53" r="3"/><path d="M51 67q9 8 18 0" fill="none" stroke="#624b49" stroke-width="3" stroke-linecap="round"/><path class="gardener-arm" d="M86 91l21 18" stroke="#f4c6a6" stroke-width="10" stroke-linecap="round"/><g class="watering-can"><path d="M94 103h22l-3 18H97z" fill="#79b7cc"/><path d="M96 107q-14-6-11 8m30-7 9-6" fill="none" stroke="#79b7cc" stroke-width="4"/></g></svg></div><div class="water-drops" aria-hidden="true">💧<br>💧</div><div id="carePlant" class="care-plant plant-stage"></div></div><div id="careActions" class="care-actions"></div></div>
       <div id="activity" class="activity hidden" aria-live="polite"></div>
     </section>
 
@@ -40,11 +41,26 @@
 
     <section id="garden" class="panel">
       <span class="section-kicker">STEP FOUR</span><h2>My Feeling Garden</h2><p class="lead">All your feelings are welcome here.</p>
-      <div id="gardenCollection" class="garden-bed"><p class="empty-garden">Your garden is waiting for its first plant.</p></div>
+      <div class="farm-overlook" aria-hidden="true"></div>
+      <div class="farm-path">
+        <section class="farm-row">
+          <h3>My flower beds</h3>
+          <p>Pick a flower to see how you’ve cared for it.</p>
+          <div id="gardenCollection" class="garden-bed"></div>
+          <div id="gardenPlantDetails" class="farm-details" aria-live="polite" hidden></div>
+        </section>
+        <section class="farm-row">
+          <h3>The nursery</h3>
+          <p>Meet all 16 flowers. Pick one to get to know it or plant it.</p>
+          <div id="gardenNursery" class="garden-bed"></div>
+          <div id="nurseryDetails" class="farm-details" aria-live="polite" hidden></div>
+        </section>
+      </div>
       <button id="clearGarden" class="text-button">Clear my saved garden</button>
     </section>
   </main>
-  <footer>Made with room for joy, sadness, anger, nervousness — and every mix in between.</footer>
+  <footer>Every feeling deserves a place to grow.</footer>
+  <script src="flowers.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

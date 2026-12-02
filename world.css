@@ -1,0 +1,91 @@
+/* Storybook landscape and the garden's four activity stations. */
+:root{--ink:#263e34;--shadow:0 16px 36px #243b3529}
+body{background:#e9e3c7 url(garden.svg) center top/auto 760px no-repeat;font-family:system-ui,sans-serif}
+.app-shell{max-width:1160px;padding-top:48px}
+.hero{min-height:244px;align-items:center;padding:28px clamp(20px,6vw,82px);background:none;border:0;box-shadow:none}
+.hero h1,h2,h3{font-family:Georgia,serif}
+.hero h1{font-size:clamp(3rem,8vw,6.1rem);letter-spacing:-.065em;color:#234436;text-shadow:0 2px #fff5cb}
+.hero p{font-weight:650}
+.hero .eyebrow{color:#345943;font-size:.9rem;text-transform:uppercase;letter-spacing:.2em}
+.step-nav{flex-wrap:wrap;overflow:visible;padding:0 0 16px;gap:10px}
+.nav-chip{flex:1;min-width:max-content;background:#f5e5bf;border:2px solid #f9efda;box-shadow:0 4px #6d583d;color:#3c4839}
+.nav-chip.active,.nav-chip:hover{background:#365c49;border-color:#a0b382;color:#fff8df}
+.panel{padding:clamp(18px,4vw,48px);background:#fff7e2;border:2px solid #fffbec;box-shadow:0 6px #c1a67b,var(--shadow)}
+.panel.active-section{animation:arrive .35s ease-out both}
+.section-kicker{display:none}
+h2{color:#304e3e;letter-spacing:-.035em}
+.lead{color:#495a47}
+.emotion-grid{gap:clamp(8px,2vw,22px)}
+.emotion-card,.mix-choice,.garden-card{background:var(--tint,#f9e9bd);border:2px solid #78674429;border-radius:32px 32px 19px 19px;box-shadow:0 5px #78674426;transition:transform .2s,border-color .2s}
+.emotion-card:hover,.emotion-card.selected,.mix-choice.selected{border-color:#426650;transform:translateY(-4px)}
+.emotion-card .plant-icon{width:124px;max-width:100%;height:122px}
+.details,.activity,.hybrid-result{background:#f2ebd5;border:1px solid #d3c3a2}
+.primary{background:#365d48;box-shadow:0 4px #203c2d}
+.care-layout{grid-template-columns:minmax(260px,1.2fr) 1fr}
+.care-action{background:#fffaf0;border-color:#ded1ad}
+.care-action:hover{background:#eaf1d9;border-color:#57785f}
+.care-action small{font-size:.9rem}
+.garden-scene{--gardener-walk:clamp(38px,12vw,145px);height:310px;background:#acc78c url(garden.svg) center/cover;border:4px solid #d4bf86;box-shadow:inset 0 -16px 30px #33584266;justify-content:center}
+.garden-scene .care-plant{margin-left:42%}
+.gardener{bottom:12px;left:4%;width:132px;filter:drop-shadow(0 7px 4px #29422e55)}
+.watering-can{transform-origin:100px 105px}
+.gardener.watering .watering-can{animation:pour 1.15s ease-in-out infinite alternate}
+.water-drops{left:60%;color:#d8f5ff;font-size:1.25rem;text-shadow:0 0 4px #346c7c}
+.garden-scene[data-state="responding"] .care-plant .plant-icon{transform-origin:50% 86%;animation:plant-thanks 1.5s ease-in-out}
+.garden-scene[data-state="responding"] .care-plant{animation:none}
+.garden-scene[data-state="responding"] .anger{--sway:3deg}
+.garden-scene[data-state="responding"] .nervousness{--sway:11deg}
+.garden-bed{background:#8ea76d url(garden.svg) center bottom/cover;border:3px solid #bcac74}
+.hybrid-result:not(.hidden) .plant-icon{animation:arrive .55s ease-out both}
+button:focus-visible,textarea:focus-visible{outline:3px solid #315f79;outline-offset:4px}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes plant-thanks{25%{transform:rotate(calc(-1 * var(--sway,7deg)))}75%{transform:rotate(var(--sway,7deg))}}
+@media(max-width:700px){.app-shell{padding-top:16px}.hero{min-height:205px}.care-layout{grid-template-columns:1fr}.garden-scene{height:235px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Raised beds and individual soil plots. */
+#gardenerChoices{border:1px solid #c9b58e;border-radius:18px;margin:0 0 22px;padding:8px 14px 13px}
+#gardenerChoices legend{font-weight:750;padding:0 6px}
+#gardenerOptions{display:flex;gap:12px}
+#gardenerOptions label{display:grid;grid-template-columns:auto 45px auto;align-items:center;gap:7px;background:#fff8e6;border:2px solid #d1bf97;border-radius:13px;padding:5px 10px;cursor:pointer}
+#gardenerOptions label:has(input:checked){border-color:#416a53;background:#e2edd6}
+#gardenerOptions svg{width:45px;height:56px}
+#gardenerOptions input{accent-color:#416a53}
+#gardenCollection.garden-bed{background:repeating-linear-gradient(0deg,#795038 0px,#905f42 16px,#a37150 21px,#86563a 31px);border:9px solid #af8053;box-shadow:inset 0 5px 12px #492d22aa,0 5px #805935}
+#gardenCollection .garden-card{background:radial-gradient(ellipse at 50% 61%,#b28258,#815137);color:#fff8e5;border:2px solid #bc8b61;box-shadow:inset 0 3px 8px #5d3b2d88,0 4px #65412c;border-radius:26px;padding:10px 5px}
+#gardenCollection .empty-garden{color:#fff5d7}
+#gardenScene.garden-scene{background:linear-gradient(to top,#8d5f40 0 13%,#bd895c 13% 15%,transparent 15%),url(garden.svg) center/cover}
+#mixChoices .mix-choice{display:flex;flex-direction:column;align-items:center}
+#emotionChoices .emotion-card small,#mixChoices .mix-choice small{font-size:.875rem;font-weight:550}
+/* Care gestures breathe life into the same scene as the selected flower. */
+.care-choice{margin:8px 4px 0;padding:.65rem .9rem;background:#fff9e6;border:2px solid #a69571;border-radius:14px;font-weight:650}
+.care-choice:hover:not(:disabled){background:#dfecd1;border-color:#57785f}
+.care-choice:disabled{opacity:.6;cursor:default}
+#sunAmount{display:block;margin:12px auto;width:min(100%,260px);height:28px;accent-color:#876424}
+.care-effect{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sunbeam{position:absolute;inset:0;background:radial-gradient(ellipse at 79% 25%,#fff3a9 0%,#ffe4949e 27%,transparent 61%);opacity:var(--sunshine,0);transition:opacity .2s}
+.care-speech{position:absolute;left:4%;top:7%;max-width:75%;border-radius:16px 16px 16px 3px;background:#fff8df;border:2px solid #bd9e6b;padding:.45rem .7rem;box-shadow:0 4px #73563a40;animation:arrive .4s both;font-size:1rem;font-weight:700}
+.breeze{position:absolute;left:12%;top:36%;width:70%;max-height:100px;fill:none;stroke:#f6ffeb;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 2px 3px #47786a);animation:care-breeze .85s ease-out both}
+.care-companion{position:absolute;right:2%;bottom:0;animation:care-sprout .75s ease-out both}
+.care-companion .plant-icon{width:clamp(45px,8vw,85px);height:auto}
+.garden-scene[data-effect] .care-plant .plant-icon{transform-origin:50% 90%;animation:care-sway .85s ease-in-out}
+.garden-scene[data-effect="fertilizer"] .gardener svg,.garden-scene[data-effect="companion"] .gardener svg{animation:care-wave .7s ease-in-out}
+.garden-scene[data-effect="sun"] .care-plant .plant-icon{filter:drop-shadow(0 0 12px rgb(255 225 119 / var(--sunshine,0)))}
+@keyframes care-sway{35%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}}
+@keyframes care-wave{45%{transform:rotate(5deg) translateY(-4px)}}
+@keyframes care-breeze{from{transform:translateX(-20%);opacity:0}35%{opacity:1}to{transform:translateX(20%);opacity:.12}}
+@keyframes care-sprout{from{transform:translateY(40%);opacity:0}to{transform:translateY(0);opacity:1}}
+/* The farm map links wooden growing beds with a gravel path. */
+.farm-overlook{height:clamp(125px,22vw,246px);border-radius:24px 24px 8px 8px;background:#98ad77 url(garden.svg) center 63%/cover;border:4px solid #a58457;box-shadow:inset 0 0 26px #424d353b}
+.farm-path{display:grid;gap:22px;padding:clamp(10px,2.5vw,30px);border-radius:8px 8px 24px 24px;background:radial-gradient(ellipse at 30% 40%,#a9825c55 0 12%,transparent 15%) 0 0/24px 19px,linear-gradient(100deg,#dbc090,#f0dab1 45%,#dec497);border:3px solid #d3b88c}
+.farm-row{min-width:0}
+.farm-row h3{font-size:clamp(1.5rem,4vw,2rem);margin:0;color:#344631}
+.farm-row>p{margin:.25rem 0 .75rem}
+.farm-row .garden-bed,#gardenCollection.garden-bed{grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));min-height:135px;gap:12px;padding:clamp(8px,2vw,18px);border:8px solid #a26e47;border-radius:15px;background:repeating-linear-gradient(3deg,#735039 0 16px,#8c6044 18px,#80553b 26px);box-shadow:inset 0 4px 9px #44291f,0 4px #754e36}
+.farm-row .farm-plot,#gardenCollection .farm-plot{display:grid;place-items:center;align-content:end;min-height:152px;padding:8px 5px 10px;border:1px solid #a37757;border-radius:44% 44% 12px 12px;background:radial-gradient(ellipse at 50% 67%,#ba8b61,#84563b 64%);color:#fff9e9;box-shadow:inset 0 2px 8px #53372770,0 3px #523726}
+.farm-plot strong{line-height:1.15}
+.farm-plot small{font-size:.875rem;line-height:1.2}
+.farm-plot .plant-icon{width:100px;height:99px;max-width:100%;transform-origin:50% 88%;transition:transform .2s}
+.farm-plot:hover .plant-icon,.farm-plot:focus-visible .plant-icon{transform:rotate(6deg) translateY(-3px)}
+.farm-details{margin-top:12px;background:#fffae9;border:2px solid #b5966c;border-radius:16px;padding:14px 18px}
+#nurseryDetails:not([hidden]){display:flex;gap:12px;align-items:center}
+#nurseryDetails .plant-icon{flex-shrink:0;width:clamp(48px,10vw,105px)}
